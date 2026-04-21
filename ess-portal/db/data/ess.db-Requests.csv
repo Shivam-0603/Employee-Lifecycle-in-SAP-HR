@@ -1,0 +1,8 @@
+reqId,employee_empId,reqType,title,description,amount,fromDate,toDate,status,submittedAt,managerNote
+req-0001,E001,Leave,Annual Leave - Diwali,Family function during Diwali festival week,0,2026-10-20,2026-10-24,Approved,2026-10-01T09:00:00Z,Approved. Enjoy the festival.
+req-0002,E001,Expense,Team Lunch Reimbursement,Team lunch for project go-live celebration,2850.00,2026-09-15,2026-09-15,Submitted,2026-09-16T11:30:00Z,
+req-0003,E002,Travel,Client Visit - Mumbai,Travel to Mumbai for client requirement workshop,12500.00,2026-10-10,2026-10-12,Approved,2026-09-28T08:00:00Z,Travel approved. Book tickets via HR portal.
+req-0004,E003,Asset,Laptop Upgrade Request,Current laptop is 4 years old. Requesting upgrade for development work.,0,,,Submitted,2026-10-05T10:15:00Z,
+req-0005,E002,Leave,Sick Leave,Fever and throat infection,0,2026-10-08,2026-10-09,Approved,2026-10-08T07:00:00Z,Get well soon.
+req-0006,E001,Expense,Conference Registration,SAP TechEd 2026 online conference registration fee,4999.00,2026-11-01,2026-11-01,Rejected,2026-10-12T09:30:00Z,Budget exhausted for Q4. Please re-apply next quarter.
+req-0007,E003,Leave,Annual Leave - Personal,Personal work at hometown,0,2026-11-03,2026-11-05,Draft,,

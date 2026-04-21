@@ -1,0 +1,6 @@
+empId,name,email,department,designation,managerId,joinDate
+E001,Arjun Mehta,arjun.mehta@company.com,Engineering,Software Engineer,M001,2022-06-01
+E002,Priya Sharma,priya.sharma@company.com,HR,HR Specialist,M002,2021-03-15
+E003,Rohan Verma,rohan.verma@company.com,Finance,Finance Analyst,M002,2023-01-10
+M001,Deepa Nair,deepa.nair@company.com,Engineering,Engineering Manager,,2019-07-01
+M002,Suresh Pillai,suresh.pillai@company.com,HR,HR Manager,,2018-04-01

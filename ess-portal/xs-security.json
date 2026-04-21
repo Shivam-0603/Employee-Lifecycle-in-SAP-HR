@@ -1,0 +1,53 @@
+{
+  "xsappname": "ess-portal",
+  "tenant-mode": "dedicated",
+  "description": "ESS Portal — Security Configuration",
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.ESS_EMPLOYEE",
+      "description": "Employee: create and view own requests"
+    },
+    {
+      "name": "$XSAPPNAME.ESS_MANAGER",
+      "description": "Manager: view team requests, approve or reject"
+    },
+    {
+      "name": "$XSAPPNAME.ESS_HRADMIN",
+      "description": "HR Admin: read-only access to all requests and audit logs"
+    }
+  ],
+  "role-templates": [
+    {
+      "name": "Employee",
+      "description": "Standard employee role",
+      "scope-references": ["$XSAPPNAME.ESS_EMPLOYEE"]
+    },
+    {
+      "name": "Manager",
+      "description": "Line manager role — can approve/reject team requests",
+      "scope-references": ["$XSAPPNAME.ESS_MANAGER", "$XSAPPNAME.ESS_EMPLOYEE"]
+    },
+    {
+      "name": "HRAdmin",
+      "description": "HR Administrator — full read access and reporting",
+      "scope-references": ["$XSAPPNAME.ESS_HRADMIN", "$XSAPPNAME.ESS_EMPLOYEE"]
+    }
+  ],
+  "role-collections": [
+    {
+      "name": "ESS-Employee",
+      "description": "Assign to all employees",
+      "role-template-references": ["$XSAPPNAME.Employee"]
+    },
+    {
+      "name": "ESS-Manager",
+      "description": "Assign to department managers",
+      "role-template-references": ["$XSAPPNAME.Manager"]
+    },
+    {
+      "name": "ESS-HRAdmin",
+      "description": "Assign to HR admins only",
+      "role-template-references": ["$XSAPPNAME.HRAdmin"]
+    }
+  ]
+}

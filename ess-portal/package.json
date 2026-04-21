@@ -1,0 +1,31 @@
+{
+  "name": "ess-portal",
+  "version": "1.0.0",
+  "description": "Employee Self-Service Portal — SAP BTP CAP Application",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@sap/cds": "^7",
+    "@sap/cds-dk": "^7",
+    "express": "^4"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^1"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "dev": "cds watch",
+    "test": "node test/test.js"
+  },
+  "cds": {
+    "requires": {
+      "db": {
+        "kind": "sqlite",
+        "credentials": {
+          "database": "db/ess_portal.db"
+        }
+      }
+    }
+  }
+}

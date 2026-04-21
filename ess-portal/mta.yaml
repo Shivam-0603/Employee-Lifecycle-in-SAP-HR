@@ -1,0 +1,77 @@
+# ============================================================
+# ESS Portal — MTA Deployment Descriptor
+# File: mta.yaml
+# Deploy with: mbt build && cf deploy mta_archives/ess-portal_1.0.0.mtar
+# ============================================================
+
+_schema-version: "3.3"
+ID: ess-portal
+version: 1.0.0
+description: "Employee Self-Service Portal — SAP BTP CAP Application"
+
+modules:
+
+  # ---- 1. HANA DB Deployer ----
+  - name: ess-portal-db-deployer
+    type: hdb
+    path: db
+    requires:
+      - name: ess-portal-hana
+    parameters:
+      buildpack: nodejs_buildpack
+
+  # ---- 2. CAP Node.js Backend Service ----
+  - name: ess-portal-srv
+    type: nodejs
+    path: .
+    requires:
+      - name: ess-portal-hana
+        properties:
+          hdi-service-name: ${service-name}
+      - name: ess-portal-xsuaa
+    provides:
+      - name: srv-api
+        properties:
+          srv-url: ${default-url}
+    parameters:
+      buildpack: nodejs_buildpack
+      disk-quota: 512M
+      memory: 256M
+
+  # ---- 3. Application Router (handles login + routing) ----
+  - name: ess-portal-approuter
+    type: approuter.nodejs
+    path: approuter
+    requires:
+      - name: ess-portal-xsuaa
+      - name: srv-api
+        group: destinations
+        properties:
+          name: srv-api
+          url: "~{srv-url}"
+          forwardAuthToken: true
+    parameters:
+      disk-quota: 256M
+      memory: 128M
+
+resources:
+
+  # ---- SAP HANA Cloud ----
+  - name: ess-portal-hana
+    type: com.sap.xs.hdi-container
+    parameters:
+      service: hana
+      service-plan: hdi-shared
+    properties:
+      hdi-service-name: ${service-name}
+
+  # ---- XSUAA (Authorization & Authentication) ----
+  - name: ess-portal-xsuaa
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: xsuaa
+      service-plan: application
+      path: ./xs-security.json
+      config:
+        xsappname: ess-portal-${org}-${space}
+        tenant-mode: dedicated

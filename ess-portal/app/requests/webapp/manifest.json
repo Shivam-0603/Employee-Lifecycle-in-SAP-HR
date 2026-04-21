@@ -1,0 +1,86 @@
+{
+  "_version": "1.65.0",
+  "sap.app": {
+    "id": "ess.portal.requests",
+    "type": "application",
+    "title": "Employee Self-Service Portal",
+    "description": "Raise and manage employee requests — Leave, Expense, Travel, Asset",
+    "applicationVersion": { "version": "1.0.0" },
+    "dataSources": {
+      "mainService": {
+        "uri": "/ess/",
+        "type": "OData",
+        "settings": { "odataVersion": "4.0" }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": { "desktop": true, "tablet": true, "phone": true }
+  },
+  "sap.ui5": {
+    "rootView": {
+      "viewName": "sap.fe.templates.RootContainer",
+      "type": "XML",
+      "async": true
+    },
+    "dependencies": {
+      "minUI5Version": "1.120.0",
+      "libs": {
+        "sap.fe.templates": {},
+        "sap.ui.core": {},
+        "sap.m": {}
+      }
+    },
+    "models": {
+      "": {
+        "dataSource": "mainService",
+        "settings": { "synchronizationMode": "None", "operationMode": "Server" }
+      }
+    },
+    "routing": {
+      "routes": [
+        {
+          "pattern": "",
+          "name": "RequestsList",
+          "target": "RequestsList"
+        },
+        {
+          "pattern": "Requests({key})",
+          "name": "RequestsObjectPage",
+          "target": "RequestsObjectPage"
+        }
+      ],
+      "targets": {
+        "RequestsList": {
+          "type": "Component",
+          "id": "RequestsList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "entitySet": "Requests",
+              "variantManagement": "Page",
+              "initialLoad": true,
+              "navigation": {
+                "Requests": { "detail": { "route": "RequestsObjectPage" } }
+              }
+            }
+          }
+        },
+        "RequestsObjectPage": {
+          "type": "Component",
+          "id": "RequestsObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "entitySet": "Requests",
+              "navigation": {
+                "auditLog": { "detail": { "route": "AuditLogObjectPage" } }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
